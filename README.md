@@ -76,22 +76,35 @@ In addition, analysis of the historical geographic spatial data shows that the t
 
 ---
 
-## 3. Project Demonstration & Key Results
-### 3.1 System Demonstration
- #### 3.1.1 Complete System Demo Video
-### 3.2 Spatial Analysis & System Visualization
-#### 3.2.1 Historical Geographic Context
+## 3. Project Demonstration & Key Results 
+### 3.1 System Demonstration  
+ #### 3.1.1 Complete System Demo Video  
+### 3.2 Spatial Analysis & System Visualization  
+#### 3.2.1 Historical Geographic Context  
+
 <img width="865" height="646" alt="image" src="https://github.com/user-attachments/assets/a2caf643-cd8f-4da1-b8f5-91543dcde38a" />
+
 #### 3.2.2 Terrain Analysis
+
 #### 3.2.3 Spatial Cost Analysis
+
 #### 3.2.4 Warehouse Suitability Analysis
+
 #### 3.2.5 UE5 Interactive Visualization
+
 ### 3.3 Core Performance & Evaluation Results
+
 #### 3.3.1 Thread Pool Performance Comparison
+
 #### 3.3.2 Service Response Latency
+
 #### 3.3.3 RAG Retrieval Evaluation
+
 #### 3.3.4 Historical Spatial Validation
+
 #### 3.3.5 CPU Performance Profiling
+
 #### 3.3.6 System Integration Results
+
 
 
