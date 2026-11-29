@@ -38,13 +38,13 @@ Project download link: ------------ (~20 GB)
 
 ## Abstract
 
-This project builds a high-performance spatial computing and data science system for historical geography research. Its core decision-making scenario is the optimization of canal transport and granary storage for the twin capitals of the Tang Dynasty — Chang'an, the primary capital, and Luoyang, the eastern capital. 
-By integrating multi-source spatial data with historical records, the system forms a complete closed-loop technical pipeline spanning data acquisition, spatial analysis and modeling, knowledge-augmented retrieval, and immersive visualization. Architecturally, the project strictly follows the principle of separating offline heavy computation from online real-time services:
-a Python offline pipeline handles computation-intensive spatial analysis and knowledge base construction, while a C++ online server handles high-concurrency, low-latency real-time conversation and RAG retrieval. 
-To address the server's performance bottleneck under concurrent load, the project implemented a fixed-size thread pool based on std::thread, std::mutex, and std::condition_variable, replacing the original std::async dynamic thread creation approach, and verified the improvement through perf flame graph analysis. 
-The system is not only a technical exploration in historical geography research, but also a comprehensive showcase across high-performance computing, data science, and systems engineering.
+This project builds a high-performance spatial computing and data science system for historical geography research. Its core decision-making scenario is the optimization of canal transport and granary storage for the twin capitals of the Tang Dynasty — Chang'an, the primary capital, and Luoyang, the eastern capital.   
+By integrating multi-source spatial data with historical records, the system forms a complete closed-loop technical pipeline spanning data acquisition, spatial analysis and modeling, knowledge-augmented retrieval, and immersive visualization. Architecturally, the project strictly follows the principle of separating offline heavy computation from online real-time services:  
+a Python offline pipeline handles computation-intensive spatial analysis and knowledge base construction, while a C++ online server handles high-concurrency, low-latency real-time conversation and RAG retrieval.   
+To address the server's performance bottleneck under concurrent load, the project implemented a fixed-size thread pool based on std::thread, std::mutex, and std::condition_variable, replacing the original std::async dynamic thread creation approach, and verified the improvement through perf flame graph analysis.   
+The system is not only a technical exploration in historical geography research, but also a comprehensive showcase across high-performance computing, data science, and systems engineering.  
 The core objective of "Liangjingce" (Two Capitals Strategy) is to solve the following problem:  
-Under the terrain, water-system, and security constraints of the Tang Dynasty, how should granary site selection and transport routes between Chang'an and Luoyang be optimized?  
+Under the terrain, water-system, and security constraints of the Tang Dynasty, how should granary site selection and transport routes between Chang'an and Luoyang be optimized?   
 This project implements a complete technical pipeline from raw geographic data → modeling and analysis → high-performance computing → immersive 3D visualization.   
 The system integrates the following modules:  
 •	Data Science (spatial modeling and analysis)  
