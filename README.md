@@ -63,5 +63,17 @@ This project addresses a core decision problem: how to optimize the canal transp
 It spans the four core competencies required of data science: data management, statistics, data visualization, and cross-disciplinary problem solving. The project is also a typical high-performance computing scenario.    
 When users interact with the digital human through real-time voice conversations, the system must complete a series of computation-intensive tasks — speech recognition, knowledge base retrieval, large model scheduling, and speech synthesis — within millisecond-level latency. This places stringent demands on the server's concurrent processing capacity, resource scheduling efficiency, and response latency, providing a real-world scenario for C++ parallel optimization.
 In addition, analysis of the historical geographic spatial data shows that the top-3 ancient canal transport and granary storage sites are concentrated around Luoyang. This corroborates the historical fact that Luoyang served as a transshipment station supplying the capital, and fully demonstrates the system's scientific validity and practical value.    
+## 2. Technology Stack
+
+| Category |-  |-  |-  |-  |-  |-  |-  |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+|High-Performance Server | C++17 | cpp-httplib | nlohmann/json | SQLite3 | fixed-size thread pool |  |  |
+| Data Science | Python 3.9 | NumPy | Pandas | GeoPandas | Rasterio | SciPy | scikit-image |
+| AI Enhancement | SQLite | FTS5 | DeepSeek API |  |  |  |  |
+| Visualization | Unreal Engine 5.4 (UE C++) | Cesium for Unreal | MetaHuman | Blender |  |  |  |
+|Real-time Speech| Tencent ASR/TTS |  |  |  |  |  |  |
+|Build & Deployment | CMake | Docker (later stage) | Linux (Ubuntu 22.04) |  |  |  |  |
+
+---
 
 
