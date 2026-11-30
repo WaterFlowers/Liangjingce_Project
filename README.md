@@ -131,3 +131,51 @@ Python computes the optimal transport route, which is then visualized in UE5 usi
 ### 4.6 RAG-Based Knowledge System
 Incorporates historical texts — such as the Old Book of Tang（《旧唐书》）, the New Book of Tang（《新唐书》）, and the Tang Huiyao（《唐会要》） — for retrieval augmentation, ensuring that AI responses are grounded in factual evidence.
 
+## 5. System Overall Architecture
+
+### 5.1 System Architecture
+The system adopts a "data–service–presentation" separation architecture, with the service layer further divided into an offline analysis sub-layer and an online service sub-layer. Each layer has an independent technology stack and communicates with the others in a loosely coupled manner via the HTTP protocol and static resources, ensuring clear separation of responsibilities and allowing each layer to play to its strengths.
+
+### 5.2 Layered Architecture (Bottom-Up)
+
+#### 5.2.1 Layer 1: Data and Knowledge Layer
+- **Multi-source spatial data:** DEM elevation data (SRTM 30 m), water system vector data (OpenStreetMap), and coordinates of Tang Dynasty canal transport nodes (digitized from historical literature);
+- **Historical text corpus:** the Tongdian's "Food and Goods" chapter (《通典·食货典》), the Tang Huiyao (《唐会要》), the Old Book of Tang's "Treatise on Food and Money" (《旧唐书·食货志》), and others — cleaned and segmented before being loaded into the database;
+- **Local structured knowledge base:** a SQLite database storing document metadata, text segments, and their tokenization index mappings;
+
+#### 5.2.2 Layer 2: Offline Spatial Analysis Layer (Python)
+- **Terrain analysis:** uses Rasterio to read the DEM, computes slope and aspect, and builds a cost raster;
+- **Multi-factor suitability assessment:** uses the weighted linear combination (WLC) model to combine four factors — slope, distance to water, distance to city, and flood risk;
+- **Knowledge base construction:** the retrieval layer adopts a single-stage recall with FTS5 and a BM25 ranking architecture. Without introducing a vector database, it implements the complete flow of "full-text retrieval based on SQLite FTS5 and BM25 relevance ranking" found in modern RAG systems;
+- **Outputs:** suitability heatmaps (PNG) and candidate point coordinates with score details (CSV), made available for the online service to consume;
+
+#### 5.2.3 Layer 3: Online Core Service Layer (C++, HPC Core)
+- **HTTP service:** implemented with cpp-httplib, receiving speech-to-text requests sent by the UE5 client;
+- **Concurrency optimization engine:** a fixed-size thread pool implemented with `std::thread`, `std::mutex`, and `std::condition_variable`, replacing the original `std::async` dynamic thread creation approach;
+- **Parallelized RAG retrieval:** SQLite exact filtering and FTS5 full-text search run concurrently in separate threads;
+- **AI scheduling:** assembles the augmented prompt, calls the DeepSeek API, and parses the returned JSON result;
+- **Performance monitoring:** uses spdlog to log the latency, token consumption, and retrieval similarity score of each request; supports perf flame graph analysis;
+
+#### 5.2.4 Layer 4: Interaction and Presentation Layer (UE5 C++)
+- **AAA narrative roaming mode:** a cinematic-grade Chang'an scene, a MetaHuman digital human, and real-time voice dialogue;
+- **Real-time voice dialogue pipeline:** speech capture → text conversion → HTTP request to the online service layer → returned text → Tencent Cloud speech synthesis playback;
+- **Data insight mode (real-time switching):** Cesium terrain loading for the two capitals, a UMG data panel displaying pre-generated analysis charts, and weight slider adjustment;
+- **Dynamic resource scheduling:** automatically adjusts Cesium tile precision (MaximumScreenSpaceError) and shows/hides 3D assets when switching modes;
+
+**Key data flows** (three, each corresponding to a differently colored logic path):
+
+- **Offline analysis flow (blue):** raw multi-source data → Python spatial analysis and knowledge base construction → static results (PNG heatmaps, CSV candidate points) → loaded and displayed in the UE5 data panel;
+- **Real-time dialogue flow (red, core path):** UE5 speech capture → text conversion → HTTP POST to the C++ server → thread pool scheduling → concurrent SQLite + FTS5 retrieval → augmented prompt assembly → DeepSeek API call → answer JSON parsing → returned to UE5 → Tencent Cloud speech synthesis playback;
+- **Decision presentation flow (green):** the user adjusts factor weights in the data panel → triggers a switch between pre-generated PNGs → Cesium terrain updates the heatmap display → returns to AAA mode → decision results are dynamically presented in the scene (granary models, more canal boats);
+
+### 5.3 Architectural Highlights
+
+#### 5.3.1 Separation of Offline and Online Processing
+Python handles the heavy raster algebra operations and knowledge base construction, with results delivered as static resources that do not consume real-time rendering performance. This design is the industry-standard paradigm in geographic information systems (GIS) for processing large-scale spatial data.
+
+#### 5.3.2 C++ Server as the HPC Core
+The online service layer is implemented entirely in C++, handling concurrent requests, RAG retrieval, and AI scheduling in a unified manner. The thread pool replaces per-request thread creation with a fixed set of reusable worker threads, reducing thread lifecycle overhead and providing more predictable concurrency management. This ensures stable, low-latency performance under high concurrency.
+
+#### 5.3.3 UE5 Dual-Mode Design
+User decision results trigger a seamless switch between "AAA immersive narrative" and "spatial data insight," physically isolating the rendering load and reflecting the design philosophy of dynamic resource scheduling in real-time systems.
+
