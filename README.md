@@ -106,5 +106,28 @@ In addition, analysis of the historical geographic spatial data shows that the t
 
 #### 3.3.6 System Integration Results
 
+## 4. Core Features
 
+### 4.1 Immersive Reconstruction of Historical Scenes
+Build a 1:1 recreation of the city of Chang'an in UE5, combined with a MetaHuman digital human to provide an interactive experience.
+
+### 4.2 AI Character Dialogue System
+Real-time voice conversation via ASR + LLM + TTS, simulating the decision-making process of a "Tang Dynasty official."
+
+### 4.3 Spatial Decision Analysis Mode
+Switch to the Cesium globe view for macroscopic analysis of terrain, water systems, and routes.
+
+### 4.4 Multi-Factor Spatial Modeling (WLC)
+Based on the weighted linear combination model:
+
+- Slope
+- Water Distance
+- Distance to City
+- Flood Risk
+
+### 4.5 Optimal Route Computation and Visualization
+Python computes the optimal transport route, which is then visualized in UE5 using geographic coordinates.
+
+### 4.6 RAG-Based Knowledge System
+Incorporates historical texts — such as the Old Book of Tang（《旧唐书》）, the New Book of Tang（《新唐书》）, and the Tang Huiyao（《唐会要》） — for retrieval augmentation, ensuring that AI responses are grounded in factual evidence.
 
